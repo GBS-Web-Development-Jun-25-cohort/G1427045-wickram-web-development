@@ -1,0 +1,146 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover famous attractions in London">
+    <title>Attractions | London Journey</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+ <header class="site-header">
+    <div class="container">
+    <a href="index.html" class="brand">
+    <img src="images/London-Pic-optimised.jpg" alt="London Journey">
+    <span>Journey</span>
+</a>
+ 
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="attractions.html">Attractions</a>
+            <a href="favourites.html">My Favourites</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </div>
+</header>
+ 
+<main class="container">
+    <section class="attractions-page">
+        <h1>Explore London's Attractions</h1>
+        <p>Discover famous places, historic landmarks and exciting experiences across London.</p>
+ 
+        <div class="search-filter">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search London attractions..."
+                aria-label="Search attractions"
+            >
+ 
+            <select id="categoryFilter" aria-label="Filter by category">
+                <option value="all">All Categories</option>
+                <option value="historic">Historic</option>
+                <option value="landmark">Landmarks</option>
+                <option value="museum">Museums</option>
+                <option value="park">Parks</option>
+            </select>
+        </div>
+    </section>
+    <section class="attraction-list" id="attractionList">
+ 
+    <article class="attraction-card" data-category="landmark">
+        <img src="images/big-ben.jpg" alt="Big Ben clock tower">
+        <h2>Big Ben</h2>
+        <p>See London's famous clock tower beside the River Thames.</p>
+        <p><strong>Category:</strong> Landmark</p>
+        <p><strong>Location:</strong> Westminster</p>
+        <button class="details-btn">View Details</button>
+<p class="details-content" hidden>
+    Big Ben is part of the Palace of Westminster and is one of London's most famous landmarks.
+</p>
+ 
+        <button class="favourite-btn" data-id="big-ben">Add to Favourites</button>
+    </article>
+ 
+    <article class="attraction-card" data-category="landmark">
+        <img src="images/tower-bridge-smaller.jpg
+        " alt="Tower Bridge over the River Thames">
+        <h2>Tower Bridge</h2>
+        <p>Explore London's famous bridge and its beautiful views.</p>
+        <p><strong>Category:</strong> Landmark</p>
+        <p><strong>Location:</strong> Tower Hamlets</p>
+        <button class="details-btn">View Details</button>
+        <p class="details-content" hidden>
+    Tower Bridge is a famous London bridge that opens to let tall ships pass along the River Thames.
+</p>
+        <button class="favourite-btn" data-id="tower-bridge">Add to Favourites</button>
+    </article>
+ 
+    <article class="attraction-card" data-category="historic">
+        <img src="images/buckingham-palace-optimised1.jpg" alt="Buckingham Palace">
+        <h2>Buckingham Palace</h2>
+        <p>Discover the official London residence of the British monarch.</p>
+        <p><strong>Category:</strong> Historic</p>
+        <p><strong>Location:</strong> Westminster</p>
+        <button class="details-btn">View Details</button>
+        <p class="details-content" hidden>
+    Buckingham Palace is the official London residence of the British monarch and is known for the Changing of the Guard.
+</p>
+        <button class="favourite-btn" data-id="buckingham-palace">Add to Favourites</button>
+    </article>
+ 
+    <article class="attraction-card" data-category="museum">
+        <img src="images/british-museum-optimised.jpg" alt="British Museum building">
+        <h2>British Museum</h2>
+        <p>Discover fascinating historical objects from around the world.</p>
+        <p><strong>Category:</strong> Museum</p>
+        <p><strong>Location:</strong> Bloomsbury</p>
+        <button class="details-btn">View Details</button>
+        <p class="details-content" hidden>
+    The British Museum displays a vast collection of art and historical objects from different civilisations around the world.
+</p>
+ 
+        <button class="favourite-btn" data-id="british-museum">Add to Favourites</button>
+    </article>
+ 
+    <article class="attraction-card" data-category="landmark">
+        <img src="images/london-eye.jpg" alt="London Eye on the River Thames">
+        <h2>London Eye</h2>
+        <p>Enjoy beaytiful views of London from the famous observation wheel.</p>
+        <p><strong>Category:</strong> Landmark</p>
+        <p><strong>Location:</strong> South Bank</p>
+        <button class="details-btn">View Details</button>
+        <p class="details-content" hidden>
+    The London Eye is a famous observation wheel offering beautiful panoramic views of London's landmark.
+</p>
+ 
+        <button class="favourite-btn" data-id="london-eye">Add to Favourites</button>
+    </article>
+ 
+    <article class="attraction-card" data-category="historic">
+        <img src="images/tower-of-london.jpg" alt="Historic Tower of London">
+        <h2>Tower of London</h2>
+        <p>Explore a historic fortress and discover its royal history.</p>
+        <p><strong>Category:</strong> Historic</p>
+        <p><strong>Location:</strong> Tower Hill</p>
+        <button class="details-btn">View Details</button>
+        <p class="details-content" hidden>
+    The Tower of London is a historic fortress that has served as a royal palace, prison and home to the Crown Jewels.
+</p>
+        <button class="favourite-btn" data-id="tower-of-london">Add to Favourites</button>
+    </article>
+ 
+</section>
+
+</main>
+
+<footer class="site-footer">
+    <p>&copy; 2026 London Journey. All rights reserved.</p>
+</footer>
+ 
+</body>
+</html>
+ 

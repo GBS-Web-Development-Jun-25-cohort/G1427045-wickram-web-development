@@ -1,0 +1,761 @@
+/* Basic page styling */
+* {
+    box-sizing: border-box;
+}
+ 
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    color: #333;
+}
+ 
+/* Website container */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Website header */
+.site-header {
+    background-color: #154947;
+    color: white;
+    padding: 35px 0;
+}
+ 
+.site-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+ 
+/* Website name */
+.brand {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+ 
+/* Navigation menu */
+.main-nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+ 
+.main-nav a {
+    color: white;
+    text-decoration: none;
+}
+ 
+.main-nav a:hover {
+    text-decoration: underline;
+}
+
+/* Welcome section */
+.welcome {
+    background-color: white;
+    padding: 50px 20px;
+    margin: 30px 0;
+    text-align: center;
+    border-radius: 10px;
+}
+ 
+.welcome h1 {
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 56px;
+    font-weight: 500;
+    line-height: 1.05;
+    text-align: left;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+ 
+.welcome h1 span {
+    color: #e6b84f;
+    font-style: italic;
+}
+ 
+.welcome p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+ 
+/* Explore button */
+.btn {
+    display: inline-block;
+    background-color: #1f3a5f;
+    color: white;
+    padding: 12px 24px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+ 
+.btn:hover {
+    background-color: #315b8a;
+}
+
+/* Featured attractions */
+.featured {
+    margin: 40px 0;
+}
+ 
+.featured h2 {
+    text-align: center;
+    color: #1f3a5f;
+    margin-bottom: 25px;
+}
+ 
+/* Attraction card layout */
+.attraction-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+ 
+/* Individual attraction cards */
+.attraction-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+ .attraction-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    border-radius: 8px;
+ }
+ 
+.attraction-card h3 {
+    color: #1f3a5f;
+}
+ 
+.attraction-card a {
+    color: #1f3a5f;
+    font-weight: bold;
+}
+ 
+/* Responsive layout for mobile screens */
+@media (max-width: 768px) {
+ 
+    .attraction-list {
+        display: grid;
+        grid-template-columns: 1fr;
+        width:100%;
+    }
+    .attraction-card{
+        width:100%;
+    }
+
+ 
+    .site-header .container {
+        flex-direction: column;
+        gap: 15px;
+    }
+ 
+    .main-nav {
+        justify-content: center;
+    }
+ 
+    .welcome h1 {
+        font-size: 28px;
+    }
+}
+#contactForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 500px;
+}
+ 
+#contactForm label {
+    font-weight: bold;
+}
+ 
+#contactForm input,
+#contactForm textarea {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+}
+ 
+#contactForm button {
+    align-self: flex-start;
+}
+/*LONDON JOURNEY LOGO*/
+.brand img {
+    width: 180px;
+    height: 55px;
+    object-fit: contain;
+    vertical-align: middle;
+}
+ 
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.brand span{
+    margin-top: 25px;
+    font-size: 24px;
+    transform: translatex(-15px);
+    font-weight: 800;
+    margin-left: 15px;
+}
+
+/* Homepage rotating slideshow */
+.welcome {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: 100vw;
+    min-height: 500px;
+    margin-left: calc(50% - 50vw);
+    margin-top: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    padding: 60px 10%;
+    color: white;
+}
+ 
+.welcome-slideshow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+ 
+.slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transform: scale(1);
+    transition: opacity 1.5s ease-in-out;
+}
+ 
+.slide.active {
+    opacity: 1;
+}
+ 
+.slide:first-child.active {
+    animation: zoomOut 4s ease-in-out forwards;
+}
+ 
+.slide:last-child.active {
+    animation: zoomIn 4s ease-in-out forwards;
+}
+ 
+@keyframes zoomOut {
+    from {
+        transform: scale(1.18);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+ 
+@keyframes zoomIn {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.18);
+    }
+}
+ 
+ 
+.slide:first-child {
+    background-image: url("../images/tower-bridge-smaller.jpg");
+}
+ 
+.slide:last-child {
+    background-image: url("../images/london-view.jpg");
+}
+
+body {
+    margin: 0;
+}
+
+.site-header {
+    margin-bottom: 0;
+}
+
+/* Make homepage text clearer */
+.welcome h1 {
+    color: white !important;
+    font-size: 46px;
+    font-weight: 800;
+    text-shadow: 2px 2px 8px black;
+    margin-bottom: 20px;
+}
+ 
+.welcome p {
+    color: white !important;
+    font-size: 20px;
+    font-weight: 600;
+    text-shadow: 2px 2px 6px black;
+    max-width: 750px;
+    line-height: 1.6;
+}
+
+.welcome-slideshow::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.18);
+}
+ 
+/* Mobile homepage improvements */
+@media (max-width: 600px) {
+    .welcome {
+        min-height: 380px;
+        padding: 35px 18px;
+    }
+ 
+    .welcome h1 {
+        font-size: 34px;
+        line-height: 1.2;
+    }
+ 
+    .welcome p {
+        font-size: 16px;
+        line-height: 1.5;
+    }
+    .main-nav {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: center;
+        gap: 8px;
+    }
+ 
+    .main-nav a {
+        font-size: 12px;
+        white-space: nowrap;
+    }
+}
+
+/* Heading section for inner pages */
+.page-hero {
+    background-color: transparent;
+    color: white;
+    padding: 45px max(35px, calc((100vw-1100px) /2));
+    margin-bottom: 30px;
+    border-radius: 0px;
+    width: 100%;
+    box-sizing: border-box;
+
+}
+ 
+.page-hero h1 {
+    color: #172b3b;
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+ 
+.page-hero p {
+    color: #333;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.about-page {
+    margin: 0;
+    padding: 0;
+}
+ 
+.about-page .page-hero {
+    margin-top: 0;
+}
+
+.site-header {
+    margin-bottom: 0;
+}
+ 
+.about-page {
+    margin-top: 0;
+    transform: translateY(-28PX);
+    padding-left: max(35px, calc((100vw - 1200px) / 2));
+    padding-right: max(35px, calc((100vw - 1200px) / 2))
+}
+ 
+.about-page .page-hero {
+    margin-top: 0;
+    width: 100%;
+    margin-left: 0;
+    padding-left: 0;
+    padding-top: 75px;
+    box-sizing: border-box;
+}
+
+/* About page improvements */
+ 
+.about-page + main.container {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 20px 35px;
+}
+ 
+.about-page + main.container > p {
+    background: #f0f4f8;
+    padding: 18px;
+    border-radius: 10px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+ 
+.about-page + main.container h2 {
+    color: #172b3b;
+    font-size: 23px;
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+ 
+.about-page + main.container h2 + p {
+    background: white;
+    border-left: 4px solid #d5a45b;
+    padding: 12px 18px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+ 
+@media (max-width: 600px) {
+    .about-page + main.container {
+        padding: 15px;
+    }
+}
+
+/* My Favourites page layout */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+ 
+main {
+    flex: 1;
+}
+ 
+footer {
+    margin-top: auto;
+}
+ 
+/* Give the favourites page a neat layout */
+main.container {
+    padding-top: 0;
+    padding-bottom: 35px;
+}
+
+/* My Favourites page design */
+.favourites-page {
+    background: #f2f7fb;
+    padding: 35px;
+    margin-top: 25px;
+    margin-bottom: 30px;
+    border-radius: 15px;
+}
+ 
+.favourites-label {
+    color: #b47b43;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+ 
+.favourites-page h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+    color: #26394d;
+}
+ 
+.favourites-intro {
+    font-size: 16px;
+    color: #566575;
+    margin-bottom: 30px;
+}
+ 
+.favourites-highlights {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 35px;
+}
+ 
+.highlight-card {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid #e1e8ef;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+ 
+.highlight-card h3 {
+    color: #344d65;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+ 
+.highlight-card p {
+    color: #667585;
+    line-height: 1.6;
+}
+ 
+.favourites-summary {
+    background: #e5eef5;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+ 
+.favourites-summary h2 {
+    color: #26394d;
+    margin-bottom: 8px;
+}
+ 
+#favouritesContainer {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #e1e8ef;
+    min-height: 130px;
+}
+ 
+/* Mobile layout */
+@media (max-width: 700px) {
+    .favourites-page {
+        padding: 20px;
+    }
+ 
+    .favourites-highlights {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* London Journey Footer Design */
+ 
+.journey-cta {
+    background: #0f3c39;
+    color: white;
+    padding: 45px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+ 
+.journey-cta span {
+    color: #e9b46b;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+ 
+.journey-cta h2 {
+    font-size: 30px;
+    margin: 12px 0;
+}
+ 
+.journey-cta p {
+    font-size: 15px;
+    line-height: 1.6;
+}
+ 
+.journey-cta-button {
+    background: #e9ad62;
+    color: #172c40;
+    padding: 14px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    white-space: nowrap;
+}
+ 
+.journey-cta-button:hover {
+    background: #f5c987;
+}
+ 
+ 
+/* London Journey Heritage Footer */
+.journey-footer {
+    background: #0e2103;
+    color: #52665A;
+    padding: 40px 8% 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    border-top: 5px solid #D5B982;
+}
+ 
+.footer-intro span {
+    color: #9B850;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+ 
+.footer-intro h2 {
+    font-size: 25px;
+    margin: 12px 0;
+    color:#52665A;
+}
+ 
+.journey-footer h3 {
+    margin-bottom: 12px;
+    color: #52665A;
+}
+ 
+.journey-footer p {
+    color: #667467;
+    font-size: 13px;
+    line-height: 1.7;
+}
+ 
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 20px;
+}
+ 
+.footer-links a {
+    color: 52665A;
+    text-decoration: none;
+    font-size: 13px;
+}
+ 
+.footer-links a:hover {
+    color: #9B8050;
+}
+ 
+.footer-copyright {
+    grid-column: 1 / -1;
+    border-top: 1px solid #DCCDAE;
+    padding-top: 18px;
+    font-size: 12px;
+    color: #667467;
+}
+ 
+/* Mobile footer */
+@media (max-width: 600px) {
+    .journey-footer {
+        grid-template-columns: 1fr;
+        padding: 30px 22px 18px;
+    }
+ 
+    .footer-copyright {
+        grid-column: 1;
+    }
+}
+
+/* Gentle zoom effect for homepage slideshow */
+.slide {
+    animation: slowZoom 14s ease-in-out infinite alternate;
+}
+ 
+@keyframes slowZoom {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.08);
+    }}
+ 
+   /* Make the entire Popular Attractions area cream */
+.featured {
+    background-color: #FFF4DC;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    box-sizing: border-box;
+    border-radius: 0;
+    padding: 45px 5%;
+}
+
+body {
+    background-color: #FFF4DC;
+}
+
+/* Light green footer */
+.journey-footer {
+    background-color: #DCE8D5;
+}
+ 
+.footer-intro,
+.footer-main {
+    background-color: #DCE8D5;
+}
+ 
+.journey-footer h2,
+.journey-footer h3,
+.journey-footer p,
+.journey-footer a {
+    color: #355B59;
+}
+
+/* Match favourites banner to the dark green header */
+.journey-cta {
+    background-color: #355B59 !important;
+}
+
+/* Elegant Popular Attractions section */
+ 
+.featured {
+    background: #FFF4DC;
+    padding: 55px 5%;
+    text-align: center;
+}
+ 
+.featured h2 {
+    color: #355B59;
+    font-family: Georgia, serif;
+    font-size: 32px;
+    margin-bottom: 12px;
+    position: relative;
+}
+ 
+.featured h2::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 3px;
+    background: #D6A84F;
+    margin: 14px auto 30px;
+    border-radius: 5px;
+}
+ 
+.attraction-card {
+    background: #FFFFFF;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 5px 18px rgba(53, 91, 89, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: left;
+}
+ 
+.attraction-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(53, 91, 89, 0.2);
+}
+ 
+.attraction-card img {
+    border-radius: 12px;
+    width: 100%;
+}
+
+.site-footer {
+    background-color: #DCE8D5;
+    color: #52665A;
+    padding: 25px;
+    text-align: center;
+}
